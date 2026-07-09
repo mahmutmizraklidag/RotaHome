@@ -1,0 +1,72 @@
+@model LoginViewModel
+@{
+    Layout = null;
+    ViewData["Title"] = "Admin Giris";
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin Giris - Rota Home</title>
+    <script>
+        (function () {
+            var theme = localStorage.getItem('rota-admin-theme') || 'light';
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/theme/assets/css/bootstrap-icons.css" />
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+</head>
+<body class="login-page">
+    <button class="admin-theme-toggle login-theme-toggle" type="button" aria-label="Tema degistir">
+        <i class="bi bi-sun"></i>
+        <span>Tema</span>
+    </button>
+
+    <form method="post" class="login-card">
+        @Html.AntiForgeryToken()
+        <div class="login-brand">
+            <span>Rota Home</span>
+            <h1>Admin Panel</h1>
+            <p>Yonetim paneline giris yapin.</p>
+        </div>
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <label asp-for="Email">E-posta</label>
+        <input asp-for="Email" class="form-control" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+        <label asp-for="Password">Sifre</label>
+        <input asp-for="Password" class="form-control" />
+        <span asp-validation-for="Password" class="text-danger"></span>
+        <button class="btn btn-primary w-100 mt-3" type="submit">Giris Yap</button>
+    </form>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        (function () {
+            var root = document.documentElement;
+            var button = document.querySelector('.admin-theme-toggle');
+            var icon = button ? button.querySelector('i') : null;
+
+            function syncIcon() {
+                if (!icon) return;
+                var isDark = root.getAttribute('data-theme') === 'dark';
+                icon.className = isDark ? 'bi bi-moon-stars' : 'bi bi-sun';
+            }
+
+            syncIcon();
+
+            if (button) {
+                button.addEventListener('click', function () {
+                    var nextTheme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+                    root.setAttribute('data-theme', nextTheme);
+                    localStorage.setItem('rota-admin-theme', nextTheme);
+                    syncIcon();
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

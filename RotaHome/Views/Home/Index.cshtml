@@ -1,0 +1,349 @@
+@model RotaHome.Models.ViewModels.HomePageViewModel
+@{
+    ViewData["Title"] = "Anasayfa";
+    ViewData["MetaDescription"] = Model.SiteSetting.MetaDescription;
+}
+
+@if (Model.Sliders.Any())
+{
+    <div class="hero-slides owl-carousel rota-hero-slides">
+        @foreach (var slide in Model.Sliders.Select((item, index) => new { Item = item, Number = index + 1 }))
+        {
+            <div class="slider-area one upper d-flex align-items-center rota-slider">
+                <div class="container-fluid">
+                    <div class="row bor-der align-items-center">
+                        <div class="col-lg-6">
+                            <div class="single-slider-left" data-animation="fadeInUp" data-delay="100ms">
+                                <div class="single-slider">
+                                    <div class="slider-content">
+                                        <div class="slider-title">
+                                            <h4>@slide.Item.Eyebrow</h4>
+                                            <h1>@slide.Item.Title</h1>
+                                        </div>
+                                        <p class="rota-slider-text">@slide.Item.Subtitle</p>
+                                        <div class="slider-button">
+                                            <a href="@slide.Item.ButtonUrl">@slide.Item.ButtonText</a>
+                                        </div>
+                                    </div>
+                                    <div class="slider-number">
+                                        <h1>@slide.Number.ToString("00")</h1>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="singles-sliders" data-animation="fadeInDown" data-delay="100ms">
+                                <div class="slider-content">
+                                    <div class="slider-thumb rota-slider-thumb">
+                                        <img src="@slide.Item.ImagePath" alt="@slide.Item.Title" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    @if (slide.Number == 1)
+                    {
+                        <div class="slider-icon-box">
+                            <div class="slider-icon-list" data-animation="fadeInLeft" data-delay="100ms">
+                                <h5>ROTA HOME</h5>
+                                <ul>
+                                    <li><a href="/hakkimizda"><i class="bi bi-building"></i></a></li>
+                                    <li><a href="/urunlerimiz"><i class="bi bi-grid-3x3-gap"></i></a></li>
+                                    <li><a href="/iletisim"><i class="bi bi-envelope"></i></a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+<div class="hero-slides owl-carousel rota-hero-slides">
+    <div class="slider-area one upper d-flex align-items-center rota-slider">
+        <div class="container-fluid">
+            <div class="row bor-der align-items-center">
+                <div class="col-lg-6">
+                    <div class="single-slider-left" data-animation="fadeInUp" data-delay="100ms">
+                        <div class="single-slider">
+                            <div class="slider-content">
+                                <div class="slider-title">
+                                    <h4>İZMİR MOBİLYA SHOWROOM</h4>
+                                    <h1>İzmir’in En Büyük <span>Mobilya</span> <br /> Mağazası</h1>
+                                </div>
+                                <p class="rota-slider-text">@Model.Content.HeroSubtitle</p>
+                                <div class="slider-button">
+                                    <a href="/urunlerimiz">Galeriyi İncele</a>
+                                </div>
+                            </div>
+                            <div class="slider-number">
+                                <h1>01</h1>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="singles-sliders" data-animation="fadeInDown" data-delay="100ms">
+                        <div class="slider-content">
+                            <div class="slider-thumb rota-slider-thumb">
+                                <img src="@Model.Content.HeroImagePath" alt="Rota Home mobilya showroom" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slider-icon-box">
+                <div class="slider-icon-list" data-animation="fadeInLeft" data-delay="100ms">
+                    <h5>ROTA HOME</h5>
+                    <ul>
+                        <li><a href="/hakkimizda"><i class="bi bi-building"></i></a></li>
+                        <li><a href="/urunlerimiz"><i class="bi bi-grid-3x3-gap"></i></a></li>
+                        <li><a href="/iletisim"><i class="bi bi-envelope"></i></a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="slider-area one upper d-flex align-items-center rota-slider">
+        <div class="container-fluid">
+            <div class="row bor-der align-items-center">
+                <div class="col-lg-6">
+                    <div class="single-slider-left" data-animation="fadeInUp" data-delay="100ms">
+                        <div class="single-slider">
+                            <div class="slider-content">
+                                <div class="slider-title">
+                                    <h4>YAŞAM ALANLARI İÇİN SEÇKİ</h4>
+                                    <h1>@Model.Content.HeroTitle</h1>
+                                </div>
+                                <p class="rota-slider-text">@Model.Content.FeatureText</p>
+                                <div class="slider-button">
+                                    <a href="/iletisim">Bize Ulaşın</a>
+                                </div>
+                            </div>
+                            <div class="slider-number">
+                                <h1>02</h1>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="singles-sliders" data-animation="fadeInDown" data-delay="100ms">
+                        <div class="slider-content">
+                            <div class="slider-thumb rota-slider-thumb">
+                                <img src="/theme/assets/images/slider/hero-Img-2.png" alt="Rota Home galeri seçkisi" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+}
+
+<div class="feature-area one upper rota-feature-area">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-4 col-md-6">
+                <div class="single-feature-box wow fadeInLeft">
+                    <div class="feature-content">
+                        <h4>01</h4>
+                        <h3>Geniş Showroom</h3>
+                        <p>Salon, yemek odası, yatak odası ve dekorasyon galerilerini tek çatı altında keşfedin.</p>
+                    </div>
+                    <div class="feature-button">
+                        <a href="/urunlerimiz">Galeriyi Gör</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="single-feature-box wow fadeInUp">
+                    <div class="feature-content">
+                        <h4>02</h4>
+                        <h3>Kurumsal Deneyim</h3>
+                        <p>Mağaza, ürün seçkisi ve iletişim süreçleri profesyonel bir kurumsal yapı ile sunulur.</p>
+                    </div>
+                    <div class="feature-button">
+                        <a href="/hakkimizda">Hakkımızda</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="single-feature-box wow fadeInRight">
+                    <div class="feature-content">
+                        <h4>03</h4>
+                        <h3>İzmir’in En Büyük Mobilya Mağazası</h3>
+                        <p>Rota Home, güçlü galeri yaklaşımıyla yaşam alanlarınıza ilham veren mobilya mağazasıdır.</p>
+                    </div>
+                    <div class="feature-button">
+                        <a href="/iletisim">Bize Ulaşın</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="tag-area one upper">
+    <div class="container-fluid">
+        <div class="marquee">
+            <div class="marquee-block">
+                <div class="content-box"><h6 class="title"><span>. İZMİR’İN EN BÜYÜK MOBİLYA MAĞAZASI .</span></h6></div>
+                <div class="content-box"><h6 class="title"><span>. ROTA HOME .</span></h6></div>
+                <div class="content-box"><h6 class="title"><span>. MOBİLYA GALERİSİ .</span></h6></div>
+                <div class="content-box"><h6 class="title"><span>. YAŞAM ALANLARI .</span></h6></div>
+            </div>
+            <div class="marquee-block">
+                <div class="content-box"><h6 class="title"><span>. İZMİR’İN EN BÜYÜK MOBİLYA MAĞAZASI .</span></h6></div>
+                <div class="content-box"><h6 class="title"><span>. ROTA HOME .</span></h6></div>
+                <div class="content-box"><h6 class="title"><span>. MOBİLYA GALERİSİ .</span></h6></div>
+                <div class="content-box"><h6 class="title"><span>. YAŞAM ALANLARI .</span></h6></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="about-area one upper">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-12">
+                <div class="section-title upper">
+                    <div class="main-title">
+                        <h1>Rota Home</h1>
+                    </div>
+                    <div class="sub-title">
+                        <h2>@Model.Content.FeatureTitle <span>Rota Home</span></h2>
+                    </div>
+                </div>
+                <div class="about-shape dance">
+                    <img src="/theme/assets/images/resource/border.png" alt="" />
+                </div>
+                <div class="abouts-shapes bounce-animate2">
+                    <img src="/theme/assets/images/resource/counter-shape.png" alt="" />
+                </div>
+            </div>
+        </div>
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <div class="single-about-left wow fadeInLeft">
+                    <div class="about-thumb">
+                        <img src="/theme/assets/images/about/about-one.png" alt="Rota Home mağaza deneyimi" />
+                    </div>
+                    <div class="about-button">
+                        <a href="/hakkimizda">Hakkımızda</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="single-about-right wow fadeInRight">
+                    <div class="appoinment-tab">
+                        <div class="tab">
+                            <ul class="tabs">
+                                <li class="boder"><a href="#">Mağaza</a></li>
+                                <li><a href="#">Seçki</a></li>
+                                <li><a href="#">Hizmet</a></li>
+                            </ul>
+                            <div class="tab_content">
+                                <div class="tabs_item">
+                                    <div class="post-comment-description">
+                                        <p>@Model.Content.FeatureText</p>
+                                    </div>
+                                    <div class="tab-thumb">
+                                        <img src="/theme/assets/images/about/about-1.jpg" alt="Rota Home showroom" />
+                                    </div>
+                                    <div class="tab-title">
+                                        <h3>İzmir’in En Büyük Mobilya Mağazası</h3>
+                                        <p>Kurumsal mağaza deneyimi, güçlü galeri sunumu ve ulaşılabilir iletişim.</p>
+                                    </div>
+                                </div>
+                                <div class="tabs_item">
+                                    <div class="post-comment-description">
+                                        <p>Salon, yemek odası, yatak odası ve tamamlayıcı mobilya galerilerini sade, anlaşılır ve ilham veren bir yapı ile sunuyoruz.</p>
+                                    </div>
+                                    <div class="tab-thumb">
+                                        <img src="/theme/assets/images/about/about-5.jpg" alt="Mobilya seçkisi" />
+                                    </div>
+                                    <div class="tab-title">
+                                        <h3>Yaşam alanları için galeri</h3>
+                                        <p>Ürünlerimiz sayfası satış değil, görsel keşif ve ilham odağıdır.</p>
+                                    </div>
+                                </div>
+                                <div class="tabs_item">
+                                    <div class="post-comment-description">
+                                        <p>İletişim formu ve mağaza bilgileri ile ziyaretçiler Rota Home ekibine hızlıca ulaşabilir.</p>
+                                    </div>
+                                    <div class="tab-thumb">
+                                        <img src="/theme/assets/images/about/about-6.jpg" alt="Rota Home hizmet" />
+                                    </div>
+                                    <div class="tab-title">
+                                        <h3>Kurumsal iletişim</h3>
+                                        <p>Mağaza bilgileri ve mesaj yönetimi admin panelinden güncel tutulur.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="project-area one upper rota-project-area">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-12">
+                <div class="section-title upper pb-3">
+                    <div class="main-title">
+                        <h1>Galeri</h1>
+                    </div>
+                    <div class="sub-title">
+                        <h2>Öne Çıkan <span>Mobilya Galerileri</span></h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            @foreach (var item in Model.FeaturedGallery)
+            {
+                <div class="col-lg-4 col-md-6">
+                    <div class="single-project-box wow fadeInUp">
+                        <a class="project-thumb venobox" data-gall="home-gallery" href="@item.ImagePath">
+                            <img src="@item.ImagePath" alt="@item.Title" />
+                        </a>
+                        <div class="project-content style-one rota-project-content">
+                            <h4>@item.Category?.Name</h4>
+                            <h3>@item.Title</h3>
+                            <div class="project-button">
+                                <a href="/urunlerimiz">Galeriyi Gör</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+        <div class="projects-btn">
+            <a href="/urunlerimiz">Tüm Galeri</a>
+        </div>
+    </div>
+</div>
+
+<div class="call-to-action-area rota-cta">
+    <div class="container">
+        <div class="row call-to-bg align-items-center">
+            <div class="col-lg-8">
+                <div class="call-to-title">
+                    <h2>@Model.Content.CtaTitle</h2>
+                    <p>@Model.Content.CtaText</p>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="call-to-button">
+                    <a href="/iletisim">İletişime Geçin <i class="bi bi-arrow-right-short"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

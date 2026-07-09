@@ -1,0 +1,77 @@
+@model RotaHome.Models.ViewModels.LayoutInfo
+@{
+    var logoText = Model.SiteSetting.LogoText ?? "Rota Home";
+    var logoPath = string.IsNullOrWhiteSpace(Model.SiteSetting.LogoPath)
+        ? "/theme/assets/images/logo.png"
+        : Model.SiteSetting.LogoPath;
+    var facebookUrl = string.IsNullOrWhiteSpace(Model.SiteSetting.FacebookUrl)
+        ? "#"
+        : Model.SiteSetting.FacebookUrl;
+    var instagramUrl = string.IsNullOrWhiteSpace(Model.SiteSetting.InstagramUrl)
+        ? "#"
+        : Model.SiteSetting.InstagramUrl;
+}
+<div class="footer-section upper rota-footer">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="widgets-company-info wow fadeInLeft">
+                    <div class="widgets-company-title">
+                        <h3>İletişim</h3>
+                    </div>
+                    <div class="widgets-company-icon-list">
+                        <ul>
+                            <li><i class="bi bi-telephone"></i> @Model.ContactInfo.Phone</li>
+                            <li><i class="bi bi-envelope-open"></i> @Model.ContactInfo.Email</li>
+                            <li><i class="bi bi-geo-alt"></i> @Model.ContactInfo.Address</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="widgets-company-info-box wow fadeInUp">
+                    <div class="elaction-logo rota-footer-logo">
+                        <a class="logo_thumb" href="/" title="@logoText">
+                            <img src="@logoPath" alt="@logoText" />
+                        </a>
+                    </div>
+                    <div class="company-info-desc">
+                        <p>@Model.SiteSetting.MainMessage odağında, yaşam alanlarınıza kalite ve estetik katan kurumsal mobilya mağazası.</p>
+                    </div>
+                    <div class="footer-icon-list">
+                        <ul>
+                            <li><a href="@facebookUrl" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a></li>
+                            <li><a href="@instagramUrl" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="widgets-companys-infos wow fadeInRight">
+                    <div class="widgets-company-title">
+                        <h3>Sayfalar</h3>
+                    </div>
+                    <div class="rota-footer-links">
+                        <a href="/">Anasayfa</a>
+                        <a href="/hakkimizda">Hakkımızda</a>
+                        <a href="/urunlerimiz">Ürünlerimiz</a>
+                        <a href="/iletisim">İletişim</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row mg-tp align-items-center">
+            <div class="col-lg-12">
+                <div class="copy-rights">
+                    <h4>© @DateTime.Now.Year Rota Home. Tüm hakları saklıdır.</h4>
+                </div>
+                <div class="footer-shap bounce-animate3">
+                    <img src="/theme/assets/images/resource/counter-shape.png" alt="" />
+                </div>
+                <div class="footer-shape dance">
+                    <img src="/theme/assets/images/resource/border.png" alt="" />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

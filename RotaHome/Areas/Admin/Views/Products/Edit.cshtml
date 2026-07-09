@@ -1,0 +1,31 @@
+@model GalleryItem
+@{
+    ViewData["Title"] = Model.Id == 0 ? "Galeri Ekle" : "Galeri Duzenle";
+    var categories = ViewBag.Categories as IReadOnlyList<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem> ?? [];
+}
+<form method="post" action="/admin/products/save" enctype="multipart/form-data" class="admin-card form-grid">
+    @Html.AntiForgeryToken()
+    <input asp-for="Id" type="hidden" />
+    <input asp-for="ImagePath" type="hidden" />
+    <label>Baslik<input asp-for="Title" class="form-control" /></label>
+    <label>
+        Kategori
+        <select asp-for="CategoryId" asp-items="categories" class="form-control">
+            <option value="">Kategori secin</option>
+        </select>
+    </label>
+    <span asp-validation-for="CategoryId" class="text-danger"></span>
+    @if (categories.Count == 0)
+    {
+        <div class="alert alert-warning">Once kategori ekleyin: <a href="/admin/categories/create">Kategori Ekle</a></div>
+    }
+    <label>Kisa Aciklama<textarea asp-for="Description" class="form-control" rows="3"></textarea></label>
+    <label>Siralama<input asp-for="SortOrder" class="form-control" type="number" /></label>
+    <label>Gorsel<input name="image" type="file" class="form-control" accept="image/*" /></label>
+    @if (!string.IsNullOrWhiteSpace(Model.ImagePath))
+    {
+        <img class="admin-preview" src="@Model.ImagePath" alt="@Model.Title" />
+    }
+    <label class="check-line"><input asp-for="IsActive" /> Aktif</label>
+    <button class="btn btn-primary">Kaydet</button>
+</form>

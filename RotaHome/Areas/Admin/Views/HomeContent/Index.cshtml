@@ -1,0 +1,16 @@
+@model HomePageContent
+@{
+    ViewData["Title"] = "Anasayfa Icerigi";
+}
+<form method="post" class="admin-card form-grid">
+    @Html.AntiForgeryToken()
+    <input asp-for="Id" type="hidden" />
+    <input asp-for="HeroTitle" type="hidden" />
+    <input asp-for="HeroSubtitle" type="hidden" />
+    <input asp-for="HeroImagePath" type="hidden" />
+    <label>Ozellik Basligi<input asp-for="FeatureTitle" class="form-control" /></label>
+    <label>Ozellik Metni<textarea asp-for="FeatureText" class="form-control" rows="5"></textarea></label>
+    <label>CTA Basligi<input asp-for="CtaTitle" class="form-control" /></label>
+    <label>CTA Metni<textarea asp-for="CtaText" class="form-control" rows="3"></textarea></label>
+    <button class="btn btn-primary">Kaydet</button>
+</form>

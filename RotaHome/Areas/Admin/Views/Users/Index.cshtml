@@ -1,0 +1,32 @@
+@model IReadOnlyList<AdminUser>
+@{
+    ViewData["Title"] = "Admin Kullanıcıları";
+}
+<div class="admin-card">
+    <div class="table-head">
+        <h2>Admin kullanıcıları</h2>
+        <a class="btn btn-primary" href="/admin/users/create">Yeni Admin Ekle</a>
+    </div>
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead><tr><th>Ad Soyad</th><th>E-posta</th><th>Durum</th><th>Kayıt Tarihi</th><th></th></tr></thead>
+            <tbody>
+            @foreach (var user in Model)
+            {
+                <tr>
+                    <td>@user.FullName</td>
+                    <td>@user.Email</td>
+                    <td>@(user.IsActive ? "Aktif" : "Pasif")</td>
+                    <td>@user.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</td>
+                    <td class="actions">
+                        <form method="post" action="/admin/users/toggle/@user.Id">
+                            @Html.AntiForgeryToken()
+                            <button class="btn btn-sm btn-outline-secondary">Aktif/Pasif</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

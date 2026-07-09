@@ -1,0 +1,57 @@
+@model RotaHome.Models.ViewModels.LayoutInfo
+@{
+    var path = Context.Request.Path.Value?.ToLowerInvariant() ?? "/";
+    string Active(string url) => path == url ? "current" : "";
+    var logoText = Model.SiteSetting.LogoText ?? "Rota Home";
+    var logoPath = string.IsNullOrWhiteSpace(Model.SiteSetting.LogoPath)
+        ? "/theme/assets/images/logo.png"
+        : Model.SiteSetting.LogoPath;
+}
+<div id="sticky-header" class="hendre_nav_manu two rota-theme-header">
+    <div class="container-fluid">
+        <div class="row align-items-center">
+            <div class="col-lg-3">
+                <div class="logo rota-logo">
+                    <a class="logo_img" href="/" title="@logoText">
+                        <img src="@logoPath" alt="@logoText" />
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <nav class="hendre_menu">
+                    <ul class="nav_scroll">
+                        <li><a class="@Active("/")" href="/">Anasayfa</a></li>
+                        <li><a class="@Active("/hakkimizda")" href="/hakkimizda">Hakkımızda</a></li>
+                        <li><a class="@Active("/urunlerimiz")" href="/urunlerimiz">Ürünlerimiz</a></li>
+                        <li><a class="@Active("/iletisim")" href="/iletisim">İletişim</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="col-lg-3">
+                <div class="header-src-box">
+                    <div class="header-icon">
+                        <div class="search-box-btn search-box-outer style_two">
+                            <i class="fas fa-search"></i>
+                        </div>
+                    </div>
+                    <div class="header-button two rota-header-button">
+                        <a href="/iletisim">Bize Ulaşın <i class="bi bi-arrow-right-short"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mobile-menu-area sticky d-sm-block d-md-block d-lg-none">
+    <div class="mobile-menu">
+        <nav class="hendre_menu">
+            <ul class="nav_scroll">
+                <li><a href="/">Anasayfa</a></li>
+                <li><a href="/hakkimizda">Hakkımızda</a></li>
+                <li><a href="/urunlerimiz">Ürünlerimiz</a></li>
+                <li><a href="/iletisim">İletişim</a></li>
+            </ul>
+        </nav>
+    </div>
+</div>

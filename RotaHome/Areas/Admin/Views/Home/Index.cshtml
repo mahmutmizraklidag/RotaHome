@@ -1,0 +1,17 @@
+@{
+    ViewData["Title"] = "Admin Panel";
+}
+<div class="stat-grid">
+    <div class="stat-card"><span>Galeri Kaydı</span><strong>@ViewBag.GalleryCount</strong></div>
+    <div class="stat-card"><span>Aktif Galeri</span><strong>@ViewBag.ActiveGalleryCount</strong></div>
+    <div class="stat-card"><span>Okunmamış Mesaj</span><strong>@ViewBag.UnreadMessages</strong></div>
+    <div class="stat-card"><span>Toplam Mesaj</span><strong>@ViewBag.TotalMessages</strong></div>
+</div>
+<div class="admin-card">
+    <h2>Hızlı işlemler</h2>
+    <div class="quick-actions">
+        <a class="btn btn-primary" href="/admin/products/create">Galeri Görseli Ekle</a>
+        <a class="btn btn-outline-primary" href="/admin/home-content">Anasayfa İçeriği</a>
+        <a class="btn btn-outline-primary" href="/admin/contact-messages">Mesajları Gör</a>
+    </div>
+</div>

@@ -1,0 +1,28 @@
+@model SiteSetting
+@{
+    ViewData["Title"] = "Site Ayarlari";
+}
+
+<form method="post" class="admin-card form-grid" enctype="multipart/form-data">
+    @Html.AntiForgeryToken()
+    <input asp-for="Id" type="hidden" />
+    <input asp-for="LogoPath" type="hidden" />
+
+    <label>Site Basligi<input asp-for="SiteTitle" class="form-control" /></label>
+    <label>Meta Description<textarea asp-for="MetaDescription" class="form-control" rows="3"></textarea></label>
+    <label>Ana Vurgu<input asp-for="MainMessage" class="form-control" /></label>
+    <label>Logo Metni<input asp-for="LogoText" class="form-control" /></label>
+    <label>Logo Gorseli<input type="file" name="logo" class="form-control" accept="image/*" /></label>
+
+    @if (!string.IsNullOrWhiteSpace(Model.LogoPath))
+    {
+        <div>
+            <span class="d-block mb-2">Mevcut Logo</span>
+            <img class="admin-preview" src="@Model.LogoPath" alt="@Model.LogoText" />
+        </div>
+    }
+
+    <label>Facebook URL<input asp-for="FacebookUrl" class="form-control" /></label>
+    <label>Instagram URL<input asp-for="InstagramUrl" class="form-control" /></label>
+    <button class="btn btn-primary">Kaydet</button>
+</form>

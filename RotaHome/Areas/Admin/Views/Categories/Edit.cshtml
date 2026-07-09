@@ -1,0 +1,13 @@
+@model Category
+@{
+    ViewData["Title"] = Model.Id == 0 ? "Kategori Ekle" : "Kategori Duzenle";
+}
+<form method="post" action="/admin/categories/save" class="admin-card form-grid">
+    @Html.AntiForgeryToken()
+    <input asp-for="Id" type="hidden" />
+    <label>Ad<input asp-for="Name" class="form-control" /></label>
+    <span asp-validation-for="Name" class="text-danger"></span>
+    <label>Siralama<input asp-for="SortOrder" class="form-control" type="number" /></label>
+    <label class="check-line"><input asp-for="IsActive" /> Aktif</label>
+    <button class="btn btn-primary">Kaydet</button>
+</form>

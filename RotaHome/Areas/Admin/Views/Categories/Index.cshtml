@@ -1,0 +1,29 @@
+@model IReadOnlyList<Category>
+@{
+    ViewData["Title"] = "Kategoriler";
+}
+<div class="admin-card">
+    <div class="table-head">
+        <h2>Kategoriler</h2>
+        <a class="btn btn-primary" href="/admin/categories/create">Yeni Ekle</a>
+    </div>
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead><tr><th>Ad</th><th>Sira</th><th>Durum</th><th></th></tr></thead>
+            <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Name</td>
+                    <td>@item.SortOrder</td>
+                    <td>@(item.IsActive ? "Aktif" : "Pasif")</td>
+                    <td class="actions">
+                        <a class="btn btn-sm btn-outline-primary" href="/admin/categories/edit/@item.Id">Duzenle</a>
+                        <form method="post" action="/admin/categories/delete/@item.Id" onsubmit="return confirm('Silinsin mi?')">@Html.AntiForgeryToken()<button class="btn btn-sm btn-outline-danger">Sil</button></form>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

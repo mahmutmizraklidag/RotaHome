@@ -1,0 +1,22 @@
+@model HomeSlider
+@{
+    ViewData["Title"] = Model.Id == 0 ? "Slider Ekle" : "Slider Duzenle";
+}
+<form method="post" action="/admin/sliders/save" enctype="multipart/form-data" class="admin-card form-grid">
+    @Html.AntiForgeryToken()
+    <input asp-for="Id" type="hidden" />
+    <input asp-for="ImagePath" type="hidden" />
+    <label>Ust Baslik<input asp-for="Eyebrow" class="form-control" /></label>
+    <label>Baslik<input asp-for="Title" class="form-control" /></label>
+    <label>Alt Metin<textarea asp-for="Subtitle" class="form-control" rows="3"></textarea></label>
+    <label>Buton Metni<input asp-for="ButtonText" class="form-control" /></label>
+    <label>Buton Linki<input asp-for="ButtonUrl" class="form-control" /></label>
+    <label>Siralama<input asp-for="SortOrder" class="form-control" type="number" /></label>
+    <label>Gorsel<input name="image" type="file" class="form-control" accept="image/*" /></label>
+    @if (!string.IsNullOrWhiteSpace(Model.ImagePath))
+    {
+        <img class="admin-preview" src="@Model.ImagePath" alt="@Model.Title" />
+    }
+    <label class="check-line"><input asp-for="IsActive" /> Aktif</label>
+    <button class="btn btn-primary">Kaydet</button>
+</form>

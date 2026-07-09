@@ -1,0 +1,82 @@
+@model RotaHome.Models.ViewModels.ProductsPageViewModel
+@{
+    ViewData["Title"] = "Ürünlerimiz";
+    ViewData["MetaDescription"] = "Rota Home ürün galerisi: salon, yemek odası, yatak odası ve dekorasyon mobilya görselleri.";
+    var categories = Model.Categories.Select((name, index) => new { Name = name, ClassName = $"cat-{index + 1}" }).ToList();
+    string CategoryClass(string category) => categories.FirstOrDefault(x => x.Name == category)?.ClassName ?? "cat-other";
+    string CategoryName(GalleryItem item) => item.Category?.Name ?? string.Empty;
+}
+
+<div class="breadcumb-area d-flex align-items-center rota-contact-hero">
+    <div class="container">
+        <div class="row align-items-end">
+            <div class="col-lg-8">
+                <div class="breadcumb-content">
+                    <h1>Ürünlerimiz</h1>
+                    <ul>
+                        <li><a href="/">Anasayfa</a></li>
+                        <li>Ürünlerimiz</li>
+                    </ul>
+                </div>
+            </div>
+           
+        </div>
+    </div>
+</div>
+
+<div class="portfolio-showcase-area rota-showcase">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="showcase-title">
+                    <h1>Rota Home Mobilya Galerisi</h1>
+                   
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="portfolio_nav">
+                    <div class="portfolio_menu">
+                        <ul class="menu-filtering">
+                            <li class="current_menu_item" data-filter="*">Tümü</li>
+                            @foreach (var category in categories)
+                            {
+                                <li data-filter=".@category.ClassName">@category.Name</li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row image_load">
+            @foreach (var item in Model.Items)
+            {
+                <div class="col-lg-4 col-md-6 grid-item @CategoryClass(CategoryName(item))">
+                    <div class="case-study-single-box wow fadeInUp">
+                        <a class="case-study-thumb2 venobox" data-gall="products-gallery" href="@item.ImagePath">
+                            <img src="@item.ImagePath" alt="@item.Title" />
+                        </a>
+                        <div class="case-study-contents">
+                            <div class="case-text">
+                                <div class="showcase-year">
+                                    <h3>@item.SortOrder.ToString("00")</h3>
+                                </div>
+                                <div class="case-title style2">
+                                    <h3>@item.Title</h3>
+                                    <span>@CategoryName(item)</span>
+                                </div>
+                                <div class="showcase-button">
+                                    <a class="venobox" data-gall="products-gallery-link" href="@item.ImagePath">Görseli Aç <i class="bi bi-arrow-up-right"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+        <div class="showcase-view-btn">
+            <a href="/iletisim">Mağaza Bilgisi Al</a>
+        </div>
+    </div>
+</div>

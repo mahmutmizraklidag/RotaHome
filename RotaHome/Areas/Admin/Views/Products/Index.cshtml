@@ -1,0 +1,32 @@
+@model IReadOnlyList<GalleryItem>
+@{
+    ViewData["Title"] = "Ürün Galerisi";
+}
+<div class="admin-card">
+    <div class="table-head">
+        <h2>Galeri kayıtları</h2>
+        <a class="btn btn-primary" href="/admin/products/create">Yeni Ekle</a>
+    </div>
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead><tr><th>Görsel</th><th>Başlık</th><th>Kategori</th><th>Sıra</th><th>Durum</th><th></th></tr></thead>
+            <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td><img class="thumb" src="@item.ImagePath" alt="@item.Title" /></td>
+                    <td>@item.Title</td>
+                    <td>@item.Category?.Name</td>
+                    <td>@item.SortOrder</td>
+                    <td>@(item.IsActive ? "Aktif" : "Pasif")</td>
+                    <td class="actions">
+                        <a class="btn btn-sm btn-outline-primary" href="/admin/products/edit/@item.Id">Düzenle</a>
+                        <form method="post" action="/admin/products/toggle/@item.Id">@Html.AntiForgeryToken()<button class="btn btn-sm btn-outline-secondary">Aktif/Pasif</button></form>
+                        <form method="post" action="/admin/products/delete/@item.Id" onsubmit="return confirm('Silinsin mi?')">@Html.AntiForgeryToken()<button class="btn btn-sm btn-outline-danger">Sil</button></form>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

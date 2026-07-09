@@ -1,0 +1,17 @@
+@model ContactMessage
+@{
+    ViewData["Title"] = "Mesaj Detayı";
+}
+<div class="admin-card message-detail">
+    <p><strong>Ad Soyad:</strong> @Model.FullName</p>
+    <p><strong>Telefon:</strong> @Model.Phone</p>
+    <p><strong>E-posta:</strong> @Model.Email</p>
+    <p><strong>Tarih:</strong> @Model.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</p>
+    <p><strong>Durum:</strong> @(Model.IsRead ? "Okundu" : "Okunmadı")</p>
+    <hr />
+    <p>@Model.Message</p>
+    <div class="quick-actions">
+        <form method="post" action="/admin/contact-messages/toggle/@Model.Id">@Html.AntiForgeryToken()<button class="btn btn-outline-secondary">Okundu/Okunmadı</button></form>
+        <a class="btn btn-primary" href="/admin/contact-messages">Listeye Dön</a>
+    </div>
+</div>

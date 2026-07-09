@@ -1,0 +1,604 @@
+:root {
+    --rota-dark: #171412;
+    --rota-ink: #2d2520;
+    --rota-brown: #8a5b34;
+    --rota-gold: #c49a5f;
+    --rota-cream: #f6f1eb;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    color: var(--rota-ink);
+}
+
+a {
+    text-decoration: none;
+}
+
+.loader-wrapper {
+    pointer-events: none;
+}
+
+.rota-theme-header {
+    background: #fff;
+}
+
+.rota-logo a {
+    display: inline-flex;
+    justify-content: center;
+    min-height: 76px;
+    color: var(--rota-dark);
+}
+
+.rota-logo img {
+    display: block;
+    max-height: 64px;
+    max-width: 220px;
+    object-fit: contain;
+    width: auto;
+}
+
+.rota-footer-logo img {
+    display: inline-block;
+    max-height: 78px;
+    max-width: 240px;
+    object-fit: contain;
+    width: auto;
+}
+
+.hendre_nav_manu .hendre_menu > ul > li > a.current,
+.hendre_nav_manu .hendre_menu > ul > li > a:hover {
+    color: var(--rota-brown);
+}
+
+.rota-header-button a,
+.feature-button a,
+.projects-btn a,
+.showcase-view-btn a,
+.call-to-button a,
+.quote_button .btn {
+    border-radius: 0;
+}
+
+.rota-feature-area .single-feature-box {
+    min-height: 330px;
+}
+
+.tag-area .title span {
+    white-space: nowrap;
+}
+
+.about-thumb img,
+.tab-thumb img,
+.project-thumb img,
+.case-study-thumb2 img,
+.single-contact-thumb img {
+    width: 100%;
+    object-fit: cover;
+}
+
+.project-thumb img,
+.case-study-thumb2 img {
+    aspect-ratio: 4 / 3;
+}
+
+.rota-about-thumb img {
+    aspect-ratio: 5 / 4;
+}
+
+.rota-project-area .single-project-box,
+.rota-showcase .case-study-single-box {
+    margin-bottom: 30px;
+}
+
+.rota-project-content h3 {
+    max-width: 260px;
+}
+
+.portfolio-showcase-area .showcase-title p {
+    color: #6d625c;
+    font-size: 18px;
+    line-height: 1.7;
+    margin: 16px auto 0;
+    max-width: 760px;
+    text-align: center;
+}
+
+.portfolio_menu ul.menu-filtering li {
+    cursor: pointer;
+}
+
+.case-study-thumb2 {
+    display: block;
+}
+
+.call-to-action-area.rota-cta {
+    background: #fff;
+    padding: 90px 0;
+}
+
+.rota-cta .call-to-bg {
+    background: linear-gradient(90deg, rgba(23, 20, 18, .94), rgba(75, 51, 35, .88)), url('/theme/assets/images/resource/call-to-bg.jpg') center/cover no-repeat;
+    min-height: 240px;
+    padding: 48px;
+}
+
+.rota-cta .call-to-title h2,
+.rota-cta .call-to-title p {
+    color: #fff;
+}
+
+.rota-contact-info {
+    background: #fff;
+    box-shadow: 0 20px 60px rgba(23, 20, 18, .12);
+    margin: -70px 35px 0;
+    padding: 32px;
+    position: relative;
+    z-index: 2;
+}
+
+.rota-contact-info h3 {
+    color: var(--rota-dark);
+    font-size: 24px;
+    font-weight: 900;
+    margin-bottom: 18px;
+}
+
+.rota-contact-info p {
+    align-items: flex-start;
+    color: #5f554f;
+    display: flex;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.rota-contact-info i {
+    color: var(--rota-brown);
+}
+
+.contact_from_box .text-danger {
+    display: block;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.contact_from_box input,
+.contact_from_box textarea {
+    width: 100%;
+}
+
+.map-section iframe {
+    display: block;
+    max-width: 100%;
+}
+
+.rota-contact-hero {
+    background: linear-gradient(90deg, rgba(18, 15, 13, .94), rgba(56, 39, 29, .8)), url('/theme/assets/images/resource/contact_bg.jpg') center/cover no-repeat;
+}
+
+.rota-contact-hero-note {
+    background: rgba(255, 255, 255, .08);
+    border: 1px solid rgba(255, 255, 255, .18);
+    color: #fff;
+    margin-bottom: 10px;
+    padding: 24px;
+}
+
+.rota-contact-hero-note span {
+    color: var(--rota-gold);
+    display: block;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .6px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.rota-contact-hero-note strong {
+    display: block;
+    font-size: 24px;
+    line-height: 1.25;
+}
+
+.rota-contact-page {
+    background: linear-gradient(180deg, #fff 0%, var(--rota-cream) 100%);
+    padding: 110px 0 80px;
+}
+
+.rota-contact-shell {
+    display: grid;
+    gap: 34px;
+    grid-template-columns: minmax(0, .95fr) minmax(360px, 1.05fr);
+    align-items: start;
+}
+
+.rota-contact-aside,
+.rota-contact-form-panel {
+    background: #fff;
+    box-shadow: 0 24px 70px rgba(23, 20, 18, .1);
+}
+
+.rota-contact-aside {
+    padding: 42px;
+}
+
+.rota-contact-aside .section-title {
+    margin-bottom: 18px;
+}
+
+.rota-contact-aside .section-title.upper .sub-title h2 {
+    font-size: 42px;
+    line-height: 1.15;
+}
+
+.rota-contact-lead {
+    color: #695f58;
+    font-size: 17px;
+    line-height: 1.8;
+    margin: 0 0 28px;
+}
+
+.rota-contact-actions {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(3, 1fr);
+    margin-bottom: 34px;
+}
+
+.rota-contact-actions a {
+    align-items: center;
+    background: var(--rota-dark);
+    color: #fff;
+    display: inline-flex;
+    font-weight: 800;
+    gap: 9px;
+    justify-content: center;
+    min-height: 52px;
+    padding: 12px 10px;
+}
+
+.rota-contact-actions a:hover {
+    background: var(--rota-brown);
+    color: #fff;
+}
+
+.rota-contact-info-grid {
+    display: grid;
+    gap: 16px;
+}
+
+.rota-contact-info-item {
+    align-items: flex-start;
+    border: 1px solid #eee3d8;
+    display: grid;
+    gap: 16px;
+    grid-template-columns: 48px 1fr;
+    padding: 20px;
+}
+
+.rota-contact-info-item > i {
+    align-items: center;
+    background: var(--rota-cream);
+    color: var(--rota-brown);
+    display: inline-flex;
+    font-size: 20px;
+    height: 48px;
+    justify-content: center;
+    width: 48px;
+}
+
+.rota-contact-info-item span,
+.rota-contact-form-head span,
+.rota-contact-map-head span {
+    color: var(--rota-brown);
+    display: block;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: .7px;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+
+.rota-contact-info-item p {
+    color: #4f4742;
+    font-size: 16px;
+    line-height: 1.55;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.rota-contact-form-panel {
+    padding: 42px;
+    position: relative;
+}
+
+.rota-contact-form-panel::before {
+    background: var(--rota-brown);
+    content: "";
+    height: 5px;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+}
+
+.rota-contact-form-head {
+    margin-bottom: 24px;
+}
+
+.rota-contact-form-head h2,
+.rota-contact-map-head h2 {
+    color: var(--rota-dark);
+    font-size: 34px;
+    font-weight: 900;
+    line-height: 1.18;
+    margin: 0;
+}
+
+.rota-field {
+    display: block;
+    margin-bottom: 18px;
+}
+
+.rota-field > span {
+    color: var(--rota-dark);
+    display: block;
+    font-size: 14px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.rota-field input,
+.rota-field textarea {
+    background: #fbf8f4;
+    border: 1px solid #eadfd3;
+    color: var(--rota-ink);
+    display: block;
+    font-size: 15px;
+    outline: none;
+    padding: 15px 16px;
+    transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+    width: 100%;
+}
+
+.rota-field textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.rota-field input:focus,
+.rota-field textarea:focus {
+    background: #fff;
+    border-color: var(--rota-brown);
+    box-shadow: 0 0 0 4px rgba(138, 91, 52, .12);
+}
+
+.rota-security-field {
+    background: #f3ece4;
+    border: 1px dashed rgba(138, 91, 52, .45);
+    padding: 16px;
+}
+
+.rota-security-field input {
+    background: #fff;
+}
+
+.rota-contact-submit {
+    align-items: center;
+    background: var(--rota-brown);
+    border: 0;
+    color: #fff;
+    display: inline-flex;
+    font-size: 15px;
+    font-weight: 900;
+    gap: 10px;
+    justify-content: center;
+    min-height: 56px;
+    min-width: 190px;
+    padding: 0 26px;
+    text-transform: uppercase;
+}
+
+.rota-contact-submit:hover,
+.rota-contact-submit:focus {
+    background: var(--rota-dark);
+    color: #fff;
+}
+
+.rota-contact-submit:disabled {
+    cursor: wait;
+    opacity: .72;
+}
+
+.rota-contact-submit.is-loading i {
+    animation: rotaSpin .85s linear infinite;
+}
+
+.rota-contact-status {
+    display: none;
+    font-weight: 800;
+    line-height: 1.55;
+    margin-bottom: 18px;
+    padding: 14px 16px;
+}
+
+.rota-contact-status.is-success,
+.rota-contact-status.is-error {
+    display: block;
+}
+
+.rota-contact-status.is-success {
+    background: #edf7ef;
+    color: #226b33;
+}
+
+.rota-contact-status.is-error {
+    background: #fff0ed;
+    color: #9d2f1d;
+}
+
+.rota-validation-summary ul {
+    margin-bottom: 18px;
+    padding-left: 18px;
+}
+
+.rota-contact-form-panel .text-danger {
+    display: block;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.rota-contact-map-section {
+    background: var(--rota-cream);
+    padding: 0 0 100px;
+}
+
+.rota-contact-map-head {
+    align-items: end;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+.rota-contact-map {
+    background: #fff;
+    box-shadow: 0 24px 70px rgba(23, 20, 18, .1);
+    padding: 12px;
+}
+
+.rota-contact-map iframe {
+    display: block;
+    max-width: 100%;
+    width: 100%;
+}
+
+@keyframes rotaSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.rota-footer {
+    background: #111;
+}
+
+.rota-footer-logo a {
+    color: #fff;
+}
+
+.rota-footer-links a {
+    color: #999999;
+    display: block;
+    font-weight: 700;
+    margin: 0 0 12px;
+    transition: color .2s ease, transform .2s ease;
+}
+
+.rota-footer-links a:hover {
+    color: var(--rota-gold);
+    transform: translateX(4px);
+}
+
+.footer-icon-list i {
+    color: inherit;
+}
+
+@media (max-width: 1199px) {
+    .rota-logo img {
+        max-height: 56px;
+        max-width: 190px;
+    }
+}
+
+@media (max-width: 991px) {
+    .mobile-menu-area {
+        display: block;
+    }
+
+    .rota-cta .call-to-bg {
+        padding: 34px 24px;
+    }
+
+    .rota-contact-info {
+        margin: 24px 0 0;
+    }
+
+    .rota-contact-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .rota-contact-page {
+        padding: 80px 0 60px;
+    }
+
+    .rota-contact-map-section {
+        padding-bottom: 70px;
+    }
+}
+
+@media (max-width: 767px) {
+    .showcase-title h1,
+    .breadcumb-content h1 {
+        font-size: 42px;
+        line-height: 1.08;
+    }
+
+    .section-title .sub-title h2 {
+        font-size: 34px;
+        line-height: 1.18;
+    }
+
+    .portfolio_menu ul.menu-filtering {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: center;
+        padding-left: 0;
+    }
+
+    .portfolio_menu ul.menu-filtering li {
+        margin: 0;
+    }
+
+    .rota-contact-hero-note {
+        margin-top: 24px;
+        padding: 18px;
+    }
+
+    .rota-contact-aside,
+    .rota-contact-form-panel {
+        padding: 24px;
+    }
+
+    .rota-contact-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .rota-contact-aside .section-title.upper .sub-title h2,
+    .rota-contact-form-head h2,
+    .rota-contact-map-head h2 {
+        font-size: 30px;
+    }
+
+    .rota-contact-info-item {
+        grid-template-columns: 42px 1fr;
+        padding: 16px;
+    }
+
+    .rota-contact-info-item > i {
+        height: 42px;
+        width: 42px;
+    }
+
+    .rota-contact-map-head {
+        align-items: flex-start;
+        display: block;
+    }
+
+    .rota-contact-submit {
+        width: 100%;
+    }
+}

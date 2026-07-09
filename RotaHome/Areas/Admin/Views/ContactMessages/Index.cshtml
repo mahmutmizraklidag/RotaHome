@@ -1,0 +1,28 @@
+@model IReadOnlyList<ContactMessage>
+@{
+    ViewData["Title"] = "İletişim Mesajları";
+}
+<div class="admin-card">
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead><tr><th>Durum</th><th>Ad Soyad</th><th>Telefon</th><th>E-posta</th><th>Tarih</th><th></th></tr></thead>
+            <tbody>
+            @foreach (var item in Model)
+            {
+                <tr class="@(item.IsRead ? "" : "unread-row")">
+                    <td>@(item.IsRead ? "Okundu" : "Okunmadı")</td>
+                    <td>@item.FullName</td>
+                    <td>@item.Phone</td>
+                    <td>@item.Email</td>
+                    <td>@item.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</td>
+                    <td class="actions">
+                        <a class="btn btn-sm btn-outline-primary" href="/admin/contact-messages/@item.Id">Detay</a>
+                        <form method="post" action="/admin/contact-messages/toggle/@item.Id">@Html.AntiForgeryToken()<button class="btn btn-sm btn-outline-secondary">İşaretle</button></form>
+                        <form method="post" action="/admin/contact-messages/delete/@item.Id" onsubmit="return confirm('Silinsin mi?')">@Html.AntiForgeryToken()<button class="btn btn-sm btn-outline-danger">Sil</button></form>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

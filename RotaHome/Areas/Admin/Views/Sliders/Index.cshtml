@@ -1,0 +1,32 @@
+@model IReadOnlyList<HomeSlider>
+@{
+    ViewData["Title"] = "Slider";
+}
+<div class="admin-card">
+    <div class="table-head">
+        <h2>Slider kayitlari</h2>
+        <a class="btn btn-primary" href="/admin/sliders/create">Yeni Ekle</a>
+    </div>
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead><tr><th>Gorsel</th><th>Baslik</th><th>Buton</th><th>Sira</th><th>Durum</th><th></th></tr></thead>
+            <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td><img class="thumb" src="@item.ImagePath" alt="@item.Title" /></td>
+                    <td>@item.Title</td>
+                    <td><a href="@item.ButtonUrl" target="_blank">@item.ButtonText</a></td>
+                    <td>@item.SortOrder</td>
+                    <td>@(item.IsActive ? "Aktif" : "Pasif")</td>
+                    <td class="actions">
+                        <a class="btn btn-sm btn-outline-primary" href="/admin/sliders/edit/@item.Id">Duzenle</a>
+                        <form method="post" action="/admin/sliders/toggle/@item.Id">@Html.AntiForgeryToken()<button class="btn btn-sm btn-outline-secondary">Aktif/Pasif</button></form>
+                        <form method="post" action="/admin/sliders/delete/@item.Id" onsubmit="return confirm('Silinsin mi?')">@Html.AntiForgeryToken()<button class="btn btn-sm btn-outline-danger">Sil</button></form>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

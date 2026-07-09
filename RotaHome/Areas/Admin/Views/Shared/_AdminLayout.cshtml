@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - Rota Home Admin</title>
+    <script>
+        (function () {
+            var theme = localStorage.getItem('rota-admin-theme') || 'light';
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/theme/assets/css/bootstrap-icons.css" />
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="admin-shell">
+        <partial name="_Sidebar" />
+        <main class="admin-main">
+            <div class="admin-topbar">
+                <div>
+                    <span>Rota Home</span>
+                    <h1>@ViewData["Title"]</h1>
+                </div>
+                <div class="admin-topbar-actions">
+                    <button class="admin-theme-toggle" type="button" aria-label="Tema degistir">
+                        <i class="bi bi-sun"></i>
+                        <span>Tema</span>
+                    </button>
+                    <form asp-area="Admin" asp-controller="Account" asp-action="Logout" method="post">
+                        @Html.AntiForgeryToken()
+                        <button class="btn btn-outline-secondary" type="submit">Cikis</button>
+                    </form>
+                </div>
+            </div>
+            @if (TempData["Success"] is not null)
+            {
+                <div class="alert alert-success">@TempData["Success"]</div>
+            }
+            @RenderBody()
+        </main>
+    </div>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        (function () {
+            var root = document.documentElement;
+            var button = document.querySelector('.admin-theme-toggle');
+            var icon = button ? button.querySelector('i') : null;
+
+            function syncIcon() {
+                if (!icon) return;
+                var isDark = root.getAttribute('data-theme') === 'dark';
+                icon.className = isDark ? 'bi bi-moon-stars' : 'bi bi-sun';
+            }
+
+            syncIcon();
+
+            if (button) {
+                button.addEventListener('click', function () {
+                    var nextTheme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+                    root.setAttribute('data-theme', nextTheme);
+                    localStorage.setItem('rota-admin-theme', nextTheme);
+                    syncIcon();
+                });
+            }
+
+            document.querySelectorAll('.admin-sidebar nav a').forEach(function (link) {
+                if (link.pathname === window.location.pathname) {
+                    link.classList.add('is-active');
+                }
+            });
+        })();
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

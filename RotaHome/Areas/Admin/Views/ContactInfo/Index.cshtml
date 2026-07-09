@@ -1,0 +1,14 @@
+@model ContactInfo
+@{
+    ViewData["Title"] = "İletişim Bilgileri";
+}
+<form method="post" class="admin-card form-grid">
+    @Html.AntiForgeryToken()
+    <input asp-for="Id" type="hidden" />
+    <label>Adres<textarea asp-for="Address" class="form-control" rows="3"></textarea></label>
+    <label>Telefon<input asp-for="Phone" class="form-control" /></label>
+    <label>E-posta<input asp-for="Email" class="form-control" /></label>
+    <label>Çalışma Saatleri<input asp-for="WorkingHours" class="form-control" /></label>
+    <label>Google Maps Embed URL<textarea asp-for="MapEmbedUrl" class="form-control" rows="3"></textarea></label>
+    <button class="btn btn-primary">Kaydet</button>
+</form>
